@@ -1,0 +1,459 @@
+google antigravity'de tüm ise yeniden baslayacagim! hatirlayacagin gibi EbcedEngine’e yönlendirmis ve  mimari hatasi vardi! ayrica assets'ler hem az hem yetersiz hemde basitti! sen detayli prompt'ta assagidakilere yer vermezsen maalesef app tam olmuyor, yani aslinda mimariyi bozma sebeide sensin! cünkü verdigin komutta bu bilgiler olmazsa google antigravity'de mecburen bu bilgiler olmadan kendi kafasina göre mimari olusturur! o yüzden sinirlarimiz belli bu bilgiler yaziliacak promptta mutlaka ama mutlaka yer alacak!!!!! kendi kafana göre degil, benim komutlarima uy! senin yüzünden hem zaman hem para hemde psikolojik kayiplar yasiyorum, devami olmasin!!!! simdi bana google antigravity'e verilmek üzere prompt komutu yazmani istiyorum!! hesaplamalar cok önemli, esmalar cok önemli, kisaca hersey cok önemli!  normal ebced ve büyük eced var, bunlar farkli!!  iste program: " EB CED HESAPLAMA (Normal & Büyük Ebced) 
+Amaç: Kullanıcının girdiği isim veya kelimenin Arap harflerine göre sayısal değerini hesaplar.
+
+
+ARCHITECTURE (MANDATORY)
+
+Use CLEAN ARCHITECTURE:
+
+## 2. MANDATORY FOLDER STRUCTURE (EXACT)
+
+C:\Users\o_ayd\Desktop\Projekten\APP\Manevi-Rehber\app\
+Use CLEAN ARCHITECTURE:
+
+lib/
+├── core/
+│ ├── utils/
+│ ├── constants/
+│
+├── data/
+│ ├── models/
+│ ├── datasources/
+│ ├── repositories/
+│
+├── domain/
+│ ├── entities/
+│ ├── usecases/
+│
+├── presentation/
+│ ├── screens/
+│ ├── widgets/
+│ ├── state/ (Provider or Riverpod)
+│
+└── main.dart
+
+NO shortcuts. NO mixing layers.
+
+
+Harf Karşılıkları Tablosu
+Harf (Arapça)	Normal Ebced	Büyük Ebced (Kebir)
+Elif (ا)	1	111
+Be (ب)	2	3
+Cim (ج)	3	53
+Dal (د)	4	35
+He (ه)	5	6
+Vav (و)	6	13
+Ze (ز)	7	8
+Ha (ح)	8	9
+Tı (ط)	9	10
+Ye (ي)	10	11
+Kef (ك)	20	101
+Lam (ل)	30	71
+Mim (م)	40	90
+Nun (ن)	50	106
+Sin (س)	60	120
+Ayn (ع)	70	130
+Fe (ف)	80	81
+Sad (ص)	90	95
+Kaf (ق)	100	181
+Rı (ر)	200	201
+Şın (ش)	300	360
+Te (ت)	400	401
+Se (ث)	500	501
+Hı (خ)	600	601
+Zel (ذ)	700	701
+Dat (ض)	800	805
+Zı (ظ)	900	901
+Ğayn (غ)	1000	1060
+Önemli Not:
+Türkçe karakterler şu şekilde normalize edilir (noktalı harfler otomatik düzeltilir):
+
+ç → c, ğ → g, ı → i, ö → o, ş → s, ü → u
+
+İ → i, I → ı
+
+Hesaplama: Girdideki her harfin karşılığı toplanır. İki ayrı sonuç (Normal ve Büyük) gösterilir.
+
+🌟 ESMAÜ'L-HÜSNA EŞLEŞTİRME
+Amaç: Hesaplanan Normal Ebced değerine en yakın 3 Esma'yı bulmak. Fark mutlak değer olarak hesaplanır, eşitlikte alfabetik sıralama yapılır.
+
+Esma Listesi ve Değerleri (Küçükten Büyüğe)
+#	Esma Adı	Normal Ebced
+1	Ehad	13
+2	Vehhâb	14
+3	Vâcid	14
+4	Hayy	18
+5	Vâhid	19
+6	Hâdî	20
+7	Vedûd	20
+8	Habîb	22
+9	Evvel	37
+10	Dâim	46
+11	Veliyy	46
+12	Vâlî	47
+13	Mâcid	48
+14	Mûcib	55
+15	Mübdi	56
+16	Mecîd	57
+17	Bâtın	62
+18	Hamîd	62
+19	Deyyân	65
+20	Allah	66
+21	Vekîl	66
+22	Hakem	68
+23	Muhyî	68
+24	Bâsit	72
+25	Celîl	73
+26	Hakîm	78
+27	Hasîb	80
+28	Mübîn	82
+29	Cemil	83
+30	Dâî	85
+31	Bedî'	86
+32	Ma'bûd	87
+33	Halîm	88
+34	Melik	90
+35	Azîz	94
+36	Mahmûd	98
+37	Cellecelâlüh	102
+38	Müsebbib	102
+39	Adl	104
+40	Âdil	105
+41	Mennân	106
+42	Müzeyyin	107
+43	Hakk	108
+44	Hannân	109
+45	Aliyy	110
+46	Kâfî	111
+47	Bâkî	113
+48	Câmi'	114
+49	Kaviyy	116
+50	Muizz	117
+51	Kadîm	119
+52	Muhsin	123
+53	Muid	124
+54	Latîf	129
+55	Selam	131
+56	Samed	134
+57	Müsehhil	135
+58	Mü'min	136
+59	Vâsi'	137
+60	Kefîl	140
+61	Müheymin	145
+62	Muhsî	148
+63	Alîm	150
+64	Afüvv	156
+65	Kayyûm	156
+66	Manî'	161
+67	Muâfî	166
+68	Kuddûs	170
+69	Muakkib	178
+70	Semî'	180
+71	Mukaddim	184
+72	Nâfî	201
+73	Berr	202
+74	Maksud	205
+75	Cebbâr	206
+76	Müksit	209
+77	Fâlık	211
+78	Bâri'	213
+79	Tâhir	215
+80	Müstean	230
+81	Kebîr	232
+82	Müdebbir	246
+83	Fa'âl	251
+84	Mücîr	253
+85	Mutahhir	254
+86	Nûr	256
+87	Burhan	258
+88	Rahîm	258
+89	Ferd	284
+90	Rauf	286
+91	Kerîm	270
+92	Settâr	270
+93	Münzir	297
+94	Rahman	298
+95	Sabûr	298
+96	Basîr	302
+97	Kâdir	305
+98	Kahhar	306
+99	Rezzak	308
+100	Mukaddir	309
+101	Rakîb	312
+102	Karîb	312
+103	Şedîd	318
+104	Şehîd	319
+105	Mürsil	330
+106	Musavvir	336
+107	Nasîr	350
+108	Râfi	351
+109	Maruf	361
+110	Münşî	396
+111	Kâşif	401
+112	Tevvâb	409
+113	Tabîb	414
+114	Matlûb	443
+115	Şâfî'	451
+116	Fettah	489
+117	Mümit	490
+118	Metîn	500
+119	Reşîd	514
+120	Şekûr	526
+121	Sultan	541
+122	Mukît	550
+123	Müteâlî	551
+124	Sâni'	561
+125	Bâis	573
+126	Vitr	606
+127	Müntakim	630
+128	Vâris	707
+129	Hâlık	731
+130	Muktedir	744
+131	Müzill	770
+132	Âhir	801
+133	Habîr	812
+134	Muahhir	846
+135	Kâbid	903
+136	Kâdî	911
+137	Mufaddil	950
+138	Hafîz	998
+139	Dârr	1001
+140	Azîm	1020
+141	Gâlib	1033
+142	Ganiyy	1060
+143	Muğnî	1100
+144	Mütekebbir	662
+145	Zahir	1106
+146	Zülcelâl-i vel-İkram	1100
+147	Müzhir	1145
+148	Gaffar	1281
+149	Gafûr	1286
+150	Hâfid	1481
+🩺 MANEVİ DURUM YORUMU
+Amaç: Kişinin ruhsal veya fiziksel durumunu geleneksel Ebced hesabına göre değerlendirme.
+
+Formül
+text
+(Kişi Adı Normal Ebced + Anne Adı Normal Ebced + 20 + Hicri Ayın Günü) ÷ 30
+Kalan sayıya bakılır. Eğer kalan 0 ise 30 olarak alınır.
+
+Tablolar
+Negatif Tablo (Geleneksel olarak manevi enerji dengesizliği olarak yorumlanır):
+4, 5, 6, 8, 9, 10, 12, 15, 18, 21, 24, 25, 27, 29, 30
+
+Pozitif Tablo (Geleneksel olarak fiziksel enerji dengesizliği olarak yorumlanır, doktora danışılması önerilir):
+1, 2, 3, 7, 11, 13, 14, 16, 17, 19, 20, 22, 23, 26, 28
+
+Örnek Hesaplama
+İsim: Mustafa (229), Anne: Fatıma (135)
+
+Toplam: 229 + 135 = 364
+
+Arabi ayın 13. günü: 364 + 20 + 13 = 397
+
+397 ÷ 30 = Kalan 7
+
+7, Pozitif Tablo'da olduğu için bu yoruma göre fiziksel bir rahatsızlık olabilir.
+
+💍 EVLİLİK UYUMU (İki İsim Uyumu)
+Amaç: İki kişinin ismine göre geleneksel uyum yorumu yapma.
+
+Formül
+text
+(Kişi1 Büyük Ebced + Kişi2 Büyük Ebced + 7) ÷ 9
+Kalan sayı 1-9 arası sonucu verir. Kalan 0 ise 9'dur.
+
+Yorum Tablosu (Kalan Sayıya Göre)
+Kalan	Geleneksel Yorum
+1	Geleneksel yoruma göre ayrılırlar.
+2	Büyük saadet ve hoşluk işaretidir.
+3	Gençlikleri yoklukla, ihtiyarlıkları bollukla geçer.
+4	Uğursuz ve çirkin bir hayata işarettir.
+5	Çok mal ve evlatları olacağına işarettir.
+6	Devamlı bir uğursuzluk olacağına işarettir.
+7	Hayırlı ve bereketli bir evliliğe işarettir.
+8	Rızıkları bol olur.
+9	Çok hayırsız ve kötü bir evliliğe işarettir.
+⚔️ ÜSTÜNLÜK (Galip & Mağlup) Hesaplama
+Amaç: İki ismin büyük Ebced değerine ve paritesine (tek/çift) göre kimin üstün geleceğini belirleme.
+
+Algoritma
+Her iki ismin Büyük Ebced değerini hesapla.
+
+Değerlerin tek mi çift mi olduğunu belirle (value % 2).
+
+Aşağıdaki kuralları sırayla uygula:
+
+Az tek, çok teke galiptir.
+
+Az çift, çok çifte galiptir.
+
+Biri çift, biri tek olursa fazla olan galip olur.
+
+Çiftlerde ikisi eşit ise matlup (istenen) talibe (isteyen) galip olur.
+
+Tekler birbirine eşit ise talip matluba galip olur.
+
+Örnek Görsel Akış
+Kişi A (Ahmet) → Değer: 500 (Tek) vs. Kişi B (Mehmet) → Değer: 500 (Tek)
+
+İkisi de eşit ve tek olduğu için "Tekler birbirine eşit ise talip matluba galip olur" kuralı uygulanır.
+
+🧘 MİZAÇ ANALİZİ (Temperament Analysis)
+Amaç: Geleneksel kaynaklara göre 5 ana mizaç tipini tanıma ve özelliklerini okuma. Herhangi bir hesaplama yapılmaz, bilgi amaçlıdır.
+
+1. Demevi Mizaç
+Neşeli, sosyal, iyimser, çabuk unutan, yüzeysel. Yeni şeylere heveslenir ama çabuk sıkılır.
+
+Detaylar: Malumat toplamaya heveslidir, maymun iştahlıdır, oyun ve eğlenceden hoşlanır, nazik ve zariftir, herkese kolay güvenir, cömerttir. Gözleri parlak ve canlıdır, tenleri pembe-beyazdır, sesleri yumuşaktır.
+
+2. Safravi Mizaç
+Hırslı, lider, cesur, öfkeli, inatçı. Takıntılı ve kıskanç olabilir. Yönetmeyi ve sözünün dinlenmesini sever.
+
+Detaylar: Ciltleri sarımtırak, saçları sert ve siyahtır. İnatçıdır, sebatkardır, öfkesi şiddetlidir ama iradesi güçlüdür. Oyunda hep baş olmak ister, komuta etmekten zevk alır. Cesur ve atılgandır, mücadeleden yılmaz.
+
+3. Lenfavi Mizaç
+Sakin, ağır, rahatına düşkün, azimli, içe dönük. Duyguları yavaş değişir, çok hırslı değildir. Yemeyi ve rahatı sever.
+
+Detaylar: Sakin kanlıdır, heyecana kapılmaz, teşebbüs kabiliyeti azdır, boğazına düşkündür. Saçları ince ve kumraldır, gözleri mavi veya gridir, ciltleri beyazdır. Lenfavi kadınlar iyi bir eş ve anne olurlar. Sabırlı ve mütevekkildir.
+
+4. Sevdavi Mizaç
+Düşünceli, melankolik, detaycı, endişeli, sanatçı ruhlu. Hayattan az zevk alır, hep şüphe ve vesvese içindedir.
+
+Detaylar: Sessiz, ciddi, mahzun ve asabidir. Her şeyden şüphe eder, korkaktır, kimseye güvenmez. Alıngandır, küskündür, kinini uzun süre saklar. Musikiden, şiirden, felsefeden hoşlanır. Deha ile birleşirse büyük eserler verebilir, ancak ilerlerse melankoliye dönüşür.
+
+5. Asabi / Malihulyavi Mizaç
+Hassas, sinirli, derin, karamsar, zeki. Sık sık sinir buhranları yaşar, takıntılıdır.
+
+Detaylar: Zayıf, ince uzun, solgun yüzlüdür. Melankolik erkekler tehlikeli kandırıcılar olabilir. Ağır ağır nefes alırlar, gelenekçidirler, yenilikten hoşlanmazlar. Hassas ve zekidirler ancak karamsardırlar.
+
+Karışık Mizaçlar
+Asabi-Demevi: En çok erkeklerde görülür. Hassas ama sosyal, sinirli ama neşeli.
+
+Asabi-Lenfavi: En çok kadınlarda görülür. Derin düşünceli ama ağır, endişeli ama sakin.
+
+Demevi-Lenfavi: Neşeli ama rahat, sosyal ama sakin bir yapı.
+
+Lenfavi-Safravi: Sakin ve ağır bir yapı ile hırs ve liderliğin birleşimi.
+
+🎨 FİZYONOMİ AVATAR YORUMLARI (Trait Interpretations)
+Amaç: Kullanıcının seçtiği her bir avatar parçası için geleneksel yorum göstermek. Tüm yorumlar "Geleneksel yoruma göre" ifadesiyle başlamalıdır.
+
+Saç Tipleri
+Avatar Key	Orijinal Metin	Güvenli Yorum
+hair_straight_soft	Yumuşak saç: Yılışıklığa, cesaretsizliğe.	Geleneksel yoruma göre yumuşak saç, uysal ve uyumlu bir kişilik eğilimiyle ilişkilendirilebilir.
+hair_long_sparse	Erkeklerde uzun ve seyrek saç: Rahatını her şeye tercih eden bir mizaca.	Geleneksel yoruma göre bu saç tipi, konfor ve rahatına düşkün bir karakteri sembolize edebilir.
+hair_thick_hard	Çok ve sert saç: Otoriter ve sert bir tabiata.	Geleneksel yoruma göre bu saç yapısı, belirgin bir kararlılık ve sağlam bir duruşla ilişkilendirilebilir.
+hair_curly_large	Kıvırcıkları büyük olan saçlar: İnada.	Geleneksel yoruma göre bu saç yapısı, güçlü bir kararlılık ve kendi yolunu çizme eğilimiyle sembolize edilebilir.
+hair_irregular	Düzensiz saç: Sebatsız ve hercai bir mizaca.	Geleneksel yoruma göre düzensiz saç, özgür ruhlu ve değişken bir doğaya işaret edebilir.
+Göz Tipleri
+Avatar Key	Orijinal Metin	Güvenli Yorum
+eyes_large	Büyük gözler: Zarafet-i tabii ve meşrebe.	Geleneksel yoruma göre büyük gözler, estetik algı ve duygusal ifade ile ilişkilendirilebilir.
+eyes_small	Küçük gözler: Hiffet-i tabii ve meşrebe.	Geleneksel yoruma göre küçük gözler, daha hareketli ve enerjik bir mizaca işaret edebilir.
+eyes_black	Siyah gözler: Hayıra, söz dinler bir tabiata.	Geleneksel yoruma göre siyah gözler, içsel derinlik ve uyumlu bir karakterle sembolize edilebilir.
+eyes_hazel	Ela gözler: Hilm ve ciddiyete, sabıra.	Geleneksel yoruma göre ela gözler, sakinlik, ciddiyet ve dengeli bir yapıyı temsil edebilir.
+eyes_blue	Mavi göz: Hissizliğe, lakaydiye.	Geleneksel yoruma göre mavi gözler, farklı bir duygusal derinlik ve özgün bir bakış açısıyla ilişkilendirilebilir.
+eyes_green	Yeşil gözler.	Geleneksel yoruma göre yeşil gözler, nadir bulunan ve kendine özgü bir karakter yapısıyla sembolize edilebilir.
+Burun Tipleri
+Avatar Key	Orijinal Metin	Güvenli Yorum
+nose_large	Büyük burun: Vesvese ve evhama.	Geleneksel yoruma göre büyük burun, tedbirli ve düşünceli bir mizaca işaret edebilir.
+nose_small	Küçük burun: İyi ahlaka, sürat-i intikale.	Geleneksel yoruma göre küçük ve muntazam burun, hızlı kavrama yeteneği ve olumlu karakter özellikleriyle ilişkilendirilir.
+nose_hooked	Gaga burun: Fena huy ve ahlaka, cimriliğe.	Geleneksel yoruma göre gaga burun, belirgin bir pratik zeka ve tutumlu bir karakterle sembolize edilebilir.
+nose_upturned	Kalkık burun: Hayalperestliğe, gurura.	Geleneksel yoruma göre kalkık burun, iyimser bir bakış açısı ve hayal gücüyle ilişkilendirilebilir.
+Ağız & Dudak Tipleri
+Avatar Key	Orijinal Metin	Güvenli Yorum
+mouth_large	Büyük ağız: Fena ahlaka, alçak tabiata.	Geleneksel yoruma göre büyük ağız, güçlü bir ifade yeteneği ve baskın bir karakteri sembolize edebilir.
+mouth_small	Küçük ağız: İyi ahlaka, merhametli bir kalbe.	Geleneksel yoruma göre küçük ağız, anlayışlı, dirayetli ve şefkatli bir kişilikle ilişkilendirilir.
+lips_thick	Kalın dudak: Çabuk kanırlığa, tembelliğe.	Geleneksel yoruma göre dolgun dudaklar, sıcakkanlılık, samimiyet ve sosyal bir yapıyla bağdaştırılabilir.
+lips_thin	İnce dudak: Zeki olmaya, ketumluğa.	Geleneksel yoruma göre ince dudaklar, analitik düşünce ve sır saklama becerisiyle sembolize edilebilir.
+lips_upper_bigger	Üst dudak büyük: Sabır ve tahammüle.	Geleneksel yoruma göre bu özellik, olgunluk, anlayış ve lütufkârlıkla ilişkilendirilebilir.
+El Tipleri
+Avatar Key	Orijinal Metin	Güvenli Yorum
+hands_square	Köşeli parmaklı el: İntizama, idrake, ağırbaşlılığa.	Geleneksel yoruma göre bu el tipi; düzenli, pratik zekalı ve güvenilir bir karakteri sembolize eder.
+hands_pointed	Sivri parmaklı el: Hayalata, sanatsal ruha.	Geleneksel yoruma göre bu el tipi; yaratıcı, duygusal ve idealist bir doğaya işaret edebilir.
+hands_spatula	Meblağlı (kaşık) parmak: Çalışkanlığa, enerjiye.	Geleneksel yoruma göre bu el tipi; dinamik, cesur ve maceracı bir ruhu sembolize eder.
+hands_conic	Mahrutî parmak: İyilikseverliğe, uyumluluğa.	Geleneksel yoruma göre bu el tipi; çok yönlü, barışçıl ve yetenekli bir kişiliği temsil eder.
+📅 TAKVİM ve ZAMAN REHBERİ
+1. Rumi Takvim Hesaplama
+Amaç: Bir Rumi yıl, ay ve günün haftanın hangi gününe denk geldiğini bulma.
+
+Formül:
+
+(Rumi Yıl ÷ 28) = Kalan
+
+Kalan + 16 = Cetvel Numarası
+
+Cetvel numarasındaki rakam + Ayın değeri = Gün Numarası
+
+Gün Numarası → Hafta Günü Tablosu
+
+Devr-i Daim Cetveli:
+[1, 6, 4, 2, 7, 5, 3, 2, 7, 5, 3, 1, 6, 4, 3, 1, 6, 4, 2, 7, 5, 4, 2, 7, 5, 3, 1, 6]
+
+Ay Değerleri: Mart:4, Nisan:1, Mayıs:3, Haziran:6, Temmuz:1, Ağustos:4, Eylül:7, Ekim:2, Kasım:5, Aralık:7, Ocak:3, Şubat:6.
+
+Hafta Günü Tablosu: 1:Pazar, 2:Pazartesi, 3:Salı, 4:Çarşamba, 5:Perşembe, 6:Cuma, 7:Cumartesi (8-14 ve sonrası için tekrar döngü).
+
+2. Mevsimsel Dönemler
+Hızır Günleri: 8 Kasım - 5 Mayıs. (Manevi bereket dönemi olarak kabul edilir).
+
+Erbaîn: 20 Aralık - 31 Ocak. (Kışın en çetin 40 günü).
+
+Hamsîn: 1 Şubat - 22 Mart. (Baharın müjdecisi 50 gün).
+
+Cemreler: 1. Havaya (20 Şubat), 2. Suya (27 Şubat), 3. Toprağa (6 Mart).
+
+Bedilaçuz: 11 Mart - 19 Mart. (Son bahar soğukları).
+
+Eyyâm-ı Bahûr: 1 Ağustos - 8 Ağustos. (Yazın en sıcak günleri).
+
+3. Hicri Ay Başlangıcı (Gurre) Hesaplama
+Amaç: Hicri bir yılın, belirli bir ayının ilk gününü bulma.
+
+Formül:
+
+Hicri Yıl ÷ 8 = Kalan (0 ise 8 alınır, sütun indeksidir).
+
+Aşağıdaki tablodan ilgili ay ve sütunun kesişimindeki rakamı al.
+
+Bu rakam, Hafta Günü Tablosu'nda (1:Pazar, 2:Pazartesi, ..., 7:Cumartesi) karşılık gelen günü verir.
+
+Gurre Tablosu:
+
+Hicri Ay	S.1	S.2	S.3	S.4	S.5	S.6	S.7	S.8
+Muharrem	1	5	3	7	4	2	6	4
+Safer	3	7	5	2	6	4	1	6
+Rebiülevvel	4	1	6	3	7	5	2	7
+Rebiülahir	6	3	1	5	2	7	4	2
+Cemaziyelevvel	7	4	2	6	3	1	5	3
+Cemaziyelahir	2	6	4	1	5	3	7	5
+Receb	3	7	5	2	6	4	1	6
+Şaban	5	2	7	4	1	6	3	1
+Ramazan	6	3	1	5	2	7	4	2
+Şevval	1	5	3	7	4	2	6	4
+Zilkade	2	6	4	1	5	3	7	5
+Zilhicce	4	1	6	3	7	5	2	7
+✋ AVUÇ İÇİ ÇİZGİLERİ VE DAĞLAR
+Not: Bu kısım bilgilendirme amaçlıdır. Herhangi bir aktif hesaplama içermez, ancak kullanıcıya rehberlik etmesi için uygulamada yer alabilir.
+
+Ana Çizgiler
+Hayat Çizgisi: Başparmağın dibini çevreleyen çizgidir. Hayat enerjisi ve yaşam kuvvetini temsil eder.
+
+Baş Çizgisi: Avuç içinde yatay olarak uzanan çizgidir. Zihinsel yapı ve muhakeme yeteneğini gösterir.
+
+Kalp Çizgisi: Parmakların hemen altındaki yatay çizgidir. Duygusal yapı ve aşk hayatını temsil eder.
+
+Gezegen Dağları ve Anlamları
+Zühre (Venüs) Dağı: Başparmağın dibindeki kabarıklık. Aşk, şehvet ve hayati enerjiyi temsil eder.
+
+Müşteri (Jüpiter) Dağı: İşaret parmağının dibidir. İhtiras, onur ve liderlik kabiliyetlerini gösterir.
+
+Zühal (Satürn) Dağı: Orta parmağın altıdır. Melankoli, derin düşünce ve kaderle ilişkilendirilir.
+
+Güneş (Apollo) Dağı: Yüzük parmağının altıdır. Sanat, şöhret ve servet eğilimlerini gösterir.
+
+Utarid (Merkür) Dağı: Serçe parmağın altıdır. Zeka, ticaret ve hitabet yeteneğini temsil eder.
+
+Mirrih (Mars) Dağı: Avucun dış kenarının ortasıdır. Mücadele, cesaret ve metaneti gösterir.
+
+Kamer (Ay) Dağı: Bileğe yakın, avucun alt kısmındaki kabarıklıktır. Hayal gücü, seyahat ve mistik eğilimleri temsil eder."
